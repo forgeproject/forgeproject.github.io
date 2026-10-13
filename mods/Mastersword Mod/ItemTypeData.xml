@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfModItemTypeDataXML>
+  <ModItemTypeDataXML>
+    <ItemID>MasterSword</ItemID>
+    <Type>Weapon</Type>
+    <SubType>RapidSwing</SubType>
+    <ClassID>CantMine</ClassID>
+    <Inv>Weapon</Inv>
+    <CombatID>MasterSword</CombatID>
+    <Model>BigWeapon</Model>
+    <Swing>Weapon</Swing>
+    <Equip>RightHand</Equip>
+  </ModItemTypeDataXML>
+</ArrayOfModItemTypeDataXML>

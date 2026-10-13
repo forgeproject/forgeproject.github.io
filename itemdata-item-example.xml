@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Item>
+  <ItemID>FrostBlade</ItemID>
+  <Name>Frost Blade</Name>
+  <Desc>A blade infused with lingering cold. Slows anything it strikes.</Desc>
+  <IsValid>true</IsValid>
+  <IsEnabled>true</IsEnabled>
+  <LockedDD>true</LockedDD>
+  <LockedCR>false</LockedCR>
+  <LockedSU>true</LockedSU>
+  <MinCSPrice>450</MinCSPrice>
+  <StackSize>1</StackSize>
+  <Durability>800</Durability>
+  <StrikeDamage>18</StrikeDamage>
+  <StrikeReach>2.5</StrikeReach>
+  <ParticleLight>4</ParticleLight>
+  <CanDropIfLocked>false</CanDropIfLocked>
+  <Plural>S</Plural>
+</Item>

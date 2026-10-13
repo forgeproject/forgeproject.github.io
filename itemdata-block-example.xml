@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Item>
+  <ItemID>Rhyolite</ItemID>
+  <Name>Glowing Rhyolite</Name>
+  <Desc>A volcanic stone that pulses with a faint inner light.</Desc>
+  <IsValid>true</IsValid>
+  <IsEnabled>true</IsEnabled>
+  <MinCSPrice>18</MinCSPrice>
+  <Plural>S</Plural>
+</Item>

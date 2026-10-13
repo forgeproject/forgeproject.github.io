@@ -1,7 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<ArrayOfModItemSwingTimeDataXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <ModItemSwingTimeDataXML>
-    <ItemID>sword</ItemID>
-    <Time>0.05</Time>
-  </ModItemSwingTimeDataXML>
-</ArrayOfModItemSwingTimeDataXML>

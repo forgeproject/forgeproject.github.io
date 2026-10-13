@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModInfoXML>
+  <ID>MasterSwordMod</ID>
+  <Name>Master Sword Mod</Name>
+  <Desc>Adds the Master Sword, the blade of evil's bane.</Desc>
+  <Author>X B1ack W1dow X</Author>
+  <Website></Website>
+  <Version>
+    <Major>1</Major>
+    <Minor>0</Minor>
+    <Patch>0</Patch>
+  </Version>
+</ModInfoXML>

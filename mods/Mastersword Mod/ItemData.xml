@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfModItemDataXML>
+  <ModItemDataXML>
+    <ItemID>MasterSword</ItemID>
+    <Name>Master Sword</Name>
+    <Desc>The blade of evil's bane. Forged to repel darkness, it rests only in the hands of a hero.</Desc>
+    <MinCSPrice>1000</MinCSPrice>
+    <StackSize>1</StackSize>
+    <LockedDD>false</LockedDD>
+    <Durability>100</Durability>
+    <StrikeDamage>300</StrikeDamage>
+    <StrikeReach>3</StrikeReach>
+    <ParticleLight>15</ParticleLight>
+    <Plural>S</Plural>
+  </ModItemDataXML>
+</ArrayOfModItemDataXML>
