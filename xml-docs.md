@@ -26,7 +26,7 @@ XML mods are data files. Each file describes an item, block, NPC, particle, text
 The usual workflow is:
 
 1. Choose the XML file that owns the data you want to change.
-2. Add the XML declaration and the expected root element.
+2. Add the XML declaration and the file's array wrapper, such as `<ArrayOfModItemDataXML>`.
 3. Add the identifying field, such as `ItemID`, `BlockID`, or `ActorType`.
 4. Add and test one group of properties at a time.
 5. Use the [XML Mod Example](./xml-mod-example.html) to compare complete files.
@@ -35,32 +35,82 @@ The usual workflow is:
 
 ## How XML Data Is Organized
 
-- **Single objects** use a root element such as `<Item>`, `<Block>`, `<Actor>`, or `<Particle>`.
+- **Every data file is a list.** The root element is `ArrayOfMod<File>XML` and each entry inside it is `Mod<File>XML`. For example, `ItemData.xml` uses `<ArrayOfModItemDataXML>` holding `<ModItemDataXML>` entries. One file can hold several entries.
 - **Nested objects** use child elements such as `<Velocity>`, `<Result>`, or `<LootTable>`.
-- **Arrays** use the generated wrapper for the item type when the file itself represents an array, such as `<ArrayOfItemXML>`.
+- **Texture lists** (`ItemTextures16.xml`, `ItemTextures32.xml`) use `<ArrayOfItemXML>` holding `<ItemXML>` entries.
+- **`ModInfo.xml`** describes the mod itself and uses a single `<ModInfoXML>` root.
 - **IDs** connect data across files. Keep custom item, NPC, script, and particle IDs consistent everywhere they are referenced.
 
 ## XML document format
 
-Every standalone XML file should begin with the XML declaration:
+Every XML file should begin with the XML declaration:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 ```
 
-When a field is serialized as an array, use the array wrapper generated for its item type. For example, an `ItemXML[]` uses `<ArrayOfItemXML>` as its root, while other array types use the corresponding type name, such as `<ArrayOfLootItem>` or `<ArrayOfString>`. The individual entries remain the element type inside the wrapper.
+Each data file wraps its entries in an array root named after the file. This is the format used by the mods on this site:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<ArrayOfItemXML>
-  <ItemXML>
-	<ItemID>FrostBlade</ItemID>
-	<Count>1</Count>
-  </ItemXML>
-</ArrayOfItemXML>
+<ArrayOfModItemDataXML>
+  <ModItemDataXML>
+    <ItemID>MasterSword</ItemID>
+    <Name>Master Sword</Name>
+    <StrikeDamage>300</StrikeDamage>
+  </ModItemDataXML>
+</ArrayOfModItemDataXML>
 ```
 
-Do not add an array wrapper around a normal object field. For example, `LootTable` is shown as a property containing `LootItem` entries; use an array root only when the XML file itself represents an array.
+To add more than one item, NPC, or particle in the same file, add another entry inside the same root.
+
+| File | Root element | Entry element |
+|---|---|---|
+| `ItemData.xml` | `ArrayOfModItemDataXML` | `ModItemDataXML` |
+| `ItemTypeData.xml` | `ArrayOfModItemTypeDataXML` | `ModItemTypeDataXML` |
+| `ItemCombatData.xml` | `ArrayOfModItemCombatDataXML` | `ModItemCombatDataXML` |
+| `ItemSwingTimeData.xml` | `ArrayOfModItemSwingTimeDataXML` | `ModItemSwingTimeDataXML` |
+| `ItemSoundData.xml` | `ArrayOfModItemSoundDataXML` | `ModItemSoundDataXML` |
+| `SkillData.xml` | `ArrayOfModSkillDataXML` | `ModSkillDataXML` |
+| `ItemTextures16.xml` / `ItemTextures32.xml` | `ArrayOfItemXML` | `ItemXML` |
+| `ActorTypeData.xml` | `ArrayOfModActorTypeDataXML` | `ModActorTypeDataXML` |
+| `ActorAIData.xml` | `ArrayOfModActorAIDataXML` | `ModActorAIDataXML` |
+| `ActorLevelData.xml` | `ArrayOfModActorLevelDataXML` | `ModActorLevelDataXML` |
+| `ActorPhysicsData.xml` | `ArrayOfModActorPhysicsDataXML` | `ModActorPhysicsDataXML` |
+| `ItemTypeClassData.xml`* | `ArrayOfModItemTypeClassDataXML` | `ModItemTypeClassDataXML` |
+| `ItemSwingData.xml`* | `ArrayOfModItemSwingDataXML` | `ModItemSwingDataXML` |
+| `BlueprintData.xml`* | `ArrayOfModBlueprintDataXML` | `ModBlueprintDataXML` |
+| `BlockData.xml`* | `ArrayOfModBlockDataXML` | `ModBlockDataXML` |
+| `BlockMaterialData.xml`* | `ArrayOfModBlockMaterialDataXML` | `ModBlockMaterialDataXML` |
+| `ActorAudioData.xml`* | `ArrayOfModActorAudioDataXML` | `ModActorAudioDataXML` |
+| `ParticleData.xml`* | `ArrayOfModParticleDataXML` | `ModParticleDataXML` |
+
+\* These names follow the same pattern but are not used by a mod on this site yet. Check them in game before publishing a mod that relies on them.
+
+Do not add an array wrapper around a field inside an entry. For example, `LootTable` is a field that holds `<LootItem>` entries directly.
+
+### ModInfo.xml
+
+Every mod folder has a `ModInfo.xml` that names the mod:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<ModInfoXML>
+  <ID>MasterSwordMod</ID>
+  <Name>Master Sword Mod</Name>
+  <Desc>Adds the Master Sword, the blade of evil's bane.</Desc>
+  <Author>B1ack W1dow</Author>
+  <Website>forgeproject.net</Website>
+  <Icon>Icon.png</Icon>
+  <Version>
+    <Major>1</Major>
+    <Minor>0</Minor>
+    <Patch>0</Patch>
+  </Version>
+</ModInfoXML>
+```
+
+`Icon` is optional and points to an image in the mod folder.
 
 ## Table of contents
 
@@ -130,9 +180,9 @@ Do not add an array wrapper around a normal object field. For example, `LootTabl
   - `Item ItemID`
   - `int Count`
 - **`LootItem`** — An object representing an item in a loot table.
-  - `Item Item` — The item of this loot drop.
-  - `DamageType Damage` — The damage type required to make this item drop. Valid Values: `Unknown`, `Combat`, `Drowning`, `Burning`, `ItemUse`, `Blast`, `BlockFallingOnHead`, `BlockCollision`, `Hail`, `ShieldDeflect`, `Effect`
-  - `int Percent` — The percent chance of this item dropping.
+  - `int Chance` — The percent chance of this item dropping.
+  - `DamageType DamageType` — The damage type required to make this item drop. Valid Values: `Unknown`, `Combat`, `Drowning`, `Burning`, `ItemUse`, `Blast`, `BlockFallingOnHead`, `BlockCollision`, `Hail`, `ShieldDeflect`, `Effect`
+  - `Item Item` — The item of this loot drop. Use `Block` in place of `Item` when the drop is a block, as the Grim Reaper mod does for `NecromancerStaff`.
   - `int Count1` — The minimum amount of this item dropped.
   - `int Count2` — The maximum amount of this item dropped.
 
@@ -290,7 +340,7 @@ Files: `BlockData.xml`, `BlockMaterialData.xml`, `BlockTextures16.xml`/`BlockTex
 Contains general information about this block.
 
 - **`BlockID`** (`Block`) — The ID of this block. This must be an existing block ID.
-- **`Material`** (`BlockMaterial`) — The material of this block. The material affects this block's resistance and tool efficiencies. Must be an existing block material. Valid Values: `Clay`, `Sondstone`, `Limestone`, `Basalt`, `Andesite`, `Dacite`, `Diorite`, `Tuff`, `Serpentine`, `Gabbro`, `Granite`, `Komatiite`, `Marble`, `Rhyolite`, `Bedrock`, `Flint`, `Copper`, `Cassiterite`, `Coal`, `Iron`, `Gold`, `Opal`, `Carbon`, `Sulphur`, `Cyclonite`, `Fluorite`, `Platinum`, `Greenstone`, `Diamond`, `Sapphire`, `Ruby`, `Titanium`, `Obsidian`, `Uranium`, `Composite`, `SoftComposite`, `Glass`, `FramedGlass`, `Stick`, `Wood`, `Leaves`, `Earth`, `Sand`, `Porous`, `Snow`, `Crop`, `Vegetation`, `Vapor`, `Liquid`, `Fire`, `Ice`, `Paper`, `Brick`, `Stone`, `Metal`, `Explosive`, `Key`, `Fibre`, `Color`, `SpiderEgg`, `Barrier`
+- **`Material`** (`BlockMaterial`) — The material of this block. The material affects this block's resistance and tool efficiencies. Must be an existing block material. Valid Values: `Clay`, `Sandstone`, `Limestone`, `Basalt`, `Andesite`, `Dacite`, `Diorite`, `Tuff`, `Serpentine`, `Gabbro`, `Granite`, `Komatiite`, `Marble`, `Rhyolite`, `Bedrock`, `Flint`, `Copper`, `Cassiterite`, `Coal`, `Iron`, `Gold`, `Opal`, `Carbon`, `Sulphur`, `Cyclonite`, `Fluorite`, `Platinum`, `Greenstone`, `Diamond`, `Sapphire`, `Ruby`, `Titanium`, `Obsidian`, `Uranium`, `Composite`, `SoftComposite`, `Glass`, `FramedGlass`, `Stick`, `Wood`, `Leaves`, `Earth`, `Sand`, `Porous`, `Snow`, `Crop`, `Vegetation`, `Vapor`, `Liquid`, `Fire`, `Ice`, `Paper`, `Brick`, `Stone`, `Metal`, `Explosive`, `Key`, `Fibre`, `Color`, `SpiderEgg`, `Barrier`
 - **`ClassType`** (`DataBlockType`) — Additional block type data for blocks with special functions. Must be an existing class type. Most blocks use `None`. Valid Values: `None`, `ParticleEmitter`, `Door`, `Marker`, `Shop`, `Chest`, `Furnace`, `Bookcase`, `AmbientSound`, `SentryTurret`, `ProximityDetector`, `Fire`, `NPCSpawn`, `Script`, `Sign`, `MobSpawn`, `Teleport`, `WifiReceiver`, `WifiTransmitter`, `Crop`, `Blueprint`, `WisdomScroll`, `Sundial`, `Torch`, `Painting`, `Book`, `Health`
 - **`Opacity`** (`byte`) — How opaque this block is. Affects how much light passes through this block. Valid Values: 1-15 for transparent blocks, 255 for opaque blocks.
 - **`Luminance`** (`byte`) — How much light this block emits. Valid Values: 0-15
@@ -314,7 +364,7 @@ Contains general information about this block.
 
 Contains information about this block material. The block material affects the tools that can break the block. If any efficiency is set to 0, that respective tool cannot break the block.
 
-- **`Material`** (`BlockMaterial`) — The ID of this block material. No spaces are allowed. Must be an existing block material. Valid Values: `Clay`, `Sondstone`, `Limestone`, `Basalt`, `Andesite`, `Dacite`, `Diorite`, `Tuff`, `Serpentine`, `Gabbro`, `Granite`, `Komatiite`, `Marble`, `Rhyolite`, `Bedrock`, `Flint`, `Copper`, `Cassiterite`, `Coal`, `Iron`, `Gold`, `Opal`, `Carbon`, `Sulphur`, `Cyclonite`, `Fluorite`, `Platinum`, `Greenstone`, `Diamond`, `Sapphire`, `Ruby`, `Titanium`, `Obsidian`, `Uranium`, `Composite`, `SoftComposite`, `Glass`, `FramedGlass`, `Stick`, `Wood`, `Leaves`, `Earth`, `Sand`, `Porous`, `Snow`, `Crop`, `Vegetation`, `Vapor`, `Liquid`, `Fire`, `Ice`, `Paper`, `Brick`, `Stone`, `Metal`, `Explosive`, `Key`, `Fibre`, `Color`, `SpiderEgg`, `Barrier`
+- **`Material`** (`BlockMaterial`) — The ID of this block material. No spaces are allowed. Must be an existing block material. Valid Values: `Clay`, `Sandstone`, `Limestone`, `Basalt`, `Andesite`, `Dacite`, `Diorite`, `Tuff`, `Serpentine`, `Gabbro`, `Granite`, `Komatiite`, `Marble`, `Rhyolite`, `Bedrock`, `Flint`, `Copper`, `Cassiterite`, `Coal`, `Iron`, `Gold`, `Opal`, `Carbon`, `Sulphur`, `Cyclonite`, `Fluorite`, `Platinum`, `Greenstone`, `Diamond`, `Sapphire`, `Ruby`, `Titanium`, `Obsidian`, `Uranium`, `Composite`, `SoftComposite`, `Glass`, `FramedGlass`, `Stick`, `Wood`, `Leaves`, `Earth`, `Sand`, `Porous`, `Snow`, `Crop`, `Vegetation`, `Vapor`, `Liquid`, `Fire`, `Ice`, `Paper`, `Brick`, `Stone`, `Metal`, `Explosive`, `Key`, `Fibre`, `Color`, `SpiderEgg`, `Barrier`
 - **`Resistance`** (`ushort`) — The resistance of this material. The number of hits required to break a block of this material is equal to Block Resistance / Item Power × Tool Effectiveness. E.g. Rhyolite has a resistance of 7200, and a Titanium Pickaxe has a power of 1200, meaning it will take 6 hits to destroy Rhyolite with a Titanium Pickaxe.
 - **`BaseEfficiency`** (`ushort`) — The base percent efficiency of items when breaking a block of this material. The power of all tools when breaking a block with this material is affected by this value. E.g. if `BaseEfficiency` is 50, all tools will take twice as many hits to break a block with this material.
 - **`PickEfficiency`** (`ushort`) — The percent efficiency of pickaxes when breaking a block of this material.
@@ -357,8 +407,8 @@ Contains general information about this NPC.
 - **`HasNameplate`** (`bool`) — If false, this NPC will never have a visible nameplate.
 - **`HandMaxHit`** (`int`) — The maximum damage this NPC can deal without a weapon.
 - **`NaturalSpawnFreq`** (`float`) — The time, in seconds, between spawns of this NPC. If this is 0, this NPC cannot spawn naturally.
-- **`NaturalBehavior`** (`string`) — The behavior this NPC has when naturally spawned.
-- **`LootTable`** (`LootItem[]`) — An array of items that this NPC can drop when killed. When serialized as a standalone array, its root wrapper is `<ArrayOfLootItem>`.
+- **`NaturalBehaviour`** (`string`) — The behaviour this NPC has when naturally spawned, such as `System\AI\Werewolf`.
+- **`LootTable`** (`LootItem[]`) — An array of items that this NPC can drop when killed. Write each drop as a `<LootItem>` directly inside `<LootTable>`.
 
 ### ActorAIData.xml
 
