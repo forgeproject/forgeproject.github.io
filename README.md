@@ -3,7 +3,7 @@
 
 Source for the **ForgeProject Total Miner Files** site — maps, mods, a Lua scripting reference, and tutorials for the Total Miner community.
 
-**Live site:** https://forgeproject.net
+**Live site:** https://totalminer.forgeproject.net
 
 | Section | What's there |
 |---|---|

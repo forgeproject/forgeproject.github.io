@@ -5,7 +5,7 @@ description: "ForgeProject — Total Miner maps, mods, Lua, scripting, and tutor
 ---
 
 <p align="center">
-  <a href="https://forgeproject.net">
+  <a href="https://totalminer.forgeproject.net">
     <img src="https://i.postimg.cc/SJpSBRNH/logo.png" alt="ForgeProject Logo" />
   </a>
 </p>
